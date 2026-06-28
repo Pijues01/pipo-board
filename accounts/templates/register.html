@@ -108,6 +108,9 @@ a:hover{
         <h2>Create Account</h2>
         <p>Join Pipo Board today</p>
     </div>
+    {% if form.errors %}
+    <div class="alert alert-danger">{{ form.errors }}</div>
+{% endif %}
 
     <form method="POST">
 

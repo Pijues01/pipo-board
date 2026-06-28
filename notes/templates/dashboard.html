@@ -1,0 +1,152 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <!-- Statistics -->
+    <div class="row g-4">
+
+        <div class="col-lg-4 col-md-6">
+            <div class="card card-dark shadow-sm p-4 h-100">
+                <h6 class="text-warning">
+                    <i class="bi bi-stickies-fill"></i>
+                    Total Notes
+                </h6>
+
+                <h2 class="fw-bold mt-3">
+                    {{ total_notes|default:"25" }}
+                </h2>
+
+                <small class="text-secondary">
+                    Total notes created
+                </small>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+            <div class="card card-dark shadow-sm p-4 h-100">
+                <h6 class="text-warning">
+                    <i class="bi bi-globe2"></i>
+                    Public Notes
+                </h6>
+
+                <h2 class="fw-bold mt-3">
+                    {{ public_notes|default:"8" }}
+                </h2>
+
+                <small class="text-secondary">
+                    Visible to everyone
+                </small>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+            <div class="card card-dark shadow-sm p-4 h-100">
+                <h6 class="text-warning">
+                    <i class="bi bi-pin-angle-fill"></i>
+                    Pinned Notes
+                </h6>
+
+                <h2 class="fw-bold mt-3">
+                    {{ pinned_notes|default:"4" }}
+                </h2>
+
+                <small class="text-secondary">
+                    Important notes
+                </small>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Recent Notes -->
+    <div class="d-flex justify-content-between align-items-center mt-5 mb-4">
+
+        <h3 class="fw-bold">
+            Recent Notes
+        </h3>
+
+        <a href="{% url 'addnote' %}" class="btn btn-yellow">
+            <i class="bi bi-plus-lg"></i>
+            Add New Note
+        </a>
+
+    </div>
+
+    <div class="row">
+
+        <div class="col-lg-6 mb-4">
+
+            <div class="card card-dark p-4 h-100">
+
+                <h5 class="text-warning">
+                    Meeting Notes
+                </h5>
+
+                <p class="text-secondary mt-3">
+                    Discuss project timeline and deployment strategy.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-6 mb-4">
+
+            <div class="card card-dark p-4 h-100">
+
+                <h5 class="text-warning">
+                    Django Learning
+                </h5>
+
+                <p class="text-secondary mt-3">
+                    Finish authentication, dashboard and CRUD.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-6 mb-4">
+
+            <div class="card card-dark p-4 h-100">
+
+                <h5 class="text-warning">
+                    Shopping List
+                </h5>
+
+                <p class="text-secondary mt-3">
+                    Keyboard, Mouse, SSD and Monitor.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-6 mb-4">
+
+            <div class="card card-dark p-4 h-100">
+
+                <h5 class="text-warning">
+                    Ideas
+                </h5>
+
+                <p class="text-secondary mt-3">
+                    Build REST API and deploy on Render.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
